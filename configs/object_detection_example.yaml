@@ -1,0 +1,30 @@
+# Object detection config example
+# Use with: train("configs/object_detection_example.yaml") or infer("configs/object_detection_example.yaml", images="path/to/img")
+
+# One of: yolov3-tinyu, yolov4, yolov5n, yolov5s, yolov5m, yolov5l, yolov5x, faster_rcnn, ssd
+model_name: yolov5n
+
+dataset:
+  images: data/train/images   # path to image directory
+  labels: data/train/labels   # path to label directory (YOLO format: one .txt per image, "class_id x_center y_center width height" normalized)
+  # YOLO: num_classes is optional (inferred from names or data). names = class_id -> label (for data.yaml / logging).
+  # Non-YOLO (faster_rcnn, ssd): num_classes = number of foreground classes (required); names is unused.
+  num_classes: 80
+  names:
+    0: person
+    1: bicycle
+    # ...
+
+hyperparameters:
+  epochs: 1
+  batch_size: 16
+  image_size: 640
+  device: ""                  # "" or "cuda" or "0"
+  conf_threshold: 0.25         # inference
+  iou_threshold: 0.45         # inference
+  learning_rate: 0.005        # faster_rcnn, ssd
+
+output:
+  checkpoint_dir: checkpoints
+  run_name: run
+  save_best: true
