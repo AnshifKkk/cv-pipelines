@@ -1,6 +1,7 @@
 """
-Pretrained weights directory: YOLO .pt files are stored here and reused (no re-download).
-Set env CV_PIPELINES_MODELS_DIR to override the default (cwd/models).
+Pretrained weights directory: YOLO .pt files are stored inside object_detection and reused (no re-download).
+Default: object_detection/models/pretrained/
+Set env CV_PIPELINES_MODELS_DIR to override.
 """
 
 from __future__ import annotations
@@ -8,10 +9,14 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+# Inside this package so weights live under object_detection, not repo root
+_MODULE_DIR = Path(__file__).resolve().parent
+_DEFAULT_PRETRAINED_DIR = _MODULE_DIR / "pretrained"
+
 
 def get_models_dir() -> Path:
     """Directory where pretrained .pt files are stored (e.g. yolov5n.pt)."""
-    default = Path.cwd() / "models"
+    default = _DEFAULT_PRETRAINED_DIR
     return Path(os.environ.get("CV_PIPELINES_MODELS_DIR", str(default))).resolve()
 
 

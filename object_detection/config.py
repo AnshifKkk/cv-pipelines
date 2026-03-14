@@ -10,10 +10,12 @@ from typing import Any
 import yaml
 
 # Actual model names (YOLO = Ultralytics .pt names; faster_rcnn, ssd = torchvision)
+# YOLO .pt files are loaded from object_detection/models/pretrained/ (or CV_PIPELINES_MODELS_DIR); missing files are downloaded on first use.
 SUPPORTED_MODELS = frozenset({
     "yolov3-tinyu",
     "yolov4",
     "yolov5n",
+    "yolov5nu",   # Ultralytics-trained YOLOv5n (often better than yolov5n)
     "yolov5s",
     "yolov5m",
     "yolov5l",

@@ -34,8 +34,8 @@ ENV/
 # Data and outputs
 data/
 checkpoints/
-models/                       # pretrained .pt files (yolov5n.pt etc.) stored here
 *.pt
+# Pretrained YOLO .pt files live in object_detection/models/pretrained/ (also ignored by *.pt)
 *.pth
 *.onnx
 

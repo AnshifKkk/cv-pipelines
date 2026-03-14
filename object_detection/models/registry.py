@@ -22,13 +22,13 @@ _REGISTRY: dict[str, type[DetectionBackend]] = {}
 for _name in ("yolov3-tinyu",):
     _REGISTRY[_name] = YOLOv3Backend
 _REGISTRY["yolov4"] = YOLOv4Backend
-for _name in ("yolov5n", "yolov5s", "yolov5m", "yolov5l", "yolov5x"):
+for _name in ("yolov5n", "yolov5nu", "yolov5s", "yolov5m", "yolov5l", "yolov5x"):
     _REGISTRY[_name] = YOLOv5Backend
 _REGISTRY["faster_rcnn"] = FasterRCNNBackend
 _REGISTRY["ssd"] = SSDBackend
 
 # YOLO model names (for infer default weights path)
-_YOLO_NAMES = frozenset(("yolov3-tinyu", "yolov4", "yolov5n", "yolov5s", "yolov5m", "yolov5l", "yolov5x"))
+_YOLO_NAMES = frozenset(("yolov3-tinyu", "yolov4", "yolov5n", "yolov5nu", "yolov5s", "yolov5m", "yolov5l", "yolov5x"))
 
 
 def get_model_backend(model_name: str) -> DetectionBackend:

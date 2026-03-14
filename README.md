@@ -14,9 +14,9 @@ Use **model_name** in your config exactly as below (these are the names used by 
 | **faster_rcnn** | Faster R-CNN ResNet-50 FPN (torchvision) |
 | **ssd** | SSD300 VGG16 (torchvision) |
 
-Pretrained YOLO weights (e.g. `yolov5n.pt`) are stored in a **models** directory and reused:
+Pretrained YOLO weights (e.g. `yolov5n.pt`) are stored inside the package and reused:
 
-- Default: `./models/` (relative to current working directory).
+- Default: `object_detection/models/pretrained/`.
 - Override: set env `CV_PIPELINES_MODELS_DIR` to your desired path.
 - On first use, the required `.pt` file is downloaded once into that directory; later runs reuse it.
 
@@ -89,7 +89,7 @@ If **weights_path** is omitted, infer uses the path implied by config: `checkpoi
 
 1. **Pick a model**: set `model_name` in your config to one of: `yolov3-tinyu`, `yolov4`, `yolov5n`, `yolov5s`, `yolov5m`, `yolov5l`, `yolov5x`, `faster_rcnn`, `ssd`.
 2. **Point dataset** in config to your `images` and `labels` folders (and `num_classes` for faster_rcnn/ssd).
-3. **Train**: `train("path/to/config.yaml")`. First time for a YOLO model, the matching `.pt` is downloaded into `models/` (or `CV_PIPELINES_MODELS_DIR`).
+3. **Train**: `train("path/to/config.yaml")`. First time for a YOLO model, the matching `.pt` is downloaded into `object_detection/models/pretrained/` (or `CV_PIPELINES_MODELS_DIR`).
 4. **Infer**: `infer("path/to/config.yaml", images=...)` with optional `weights_path=` to the checkpoint you want.
 
 Same config can be used for both train and infer; only **model_name** and paths need to match your dataset and chosen model.
@@ -106,8 +106,7 @@ cv-pipelines/
 │   ├── train.py
 │   ├── infer.py
 │   ├── data/
-│   └── models/              # backends + weights.py (pretrained .pt path)
-├── models/                  # created at runtime; YOLO .pt files stored here
+│   └── models/              # backends, weights.py, pretrained/ (YOLO .pt files)
 ├── requirements.txt
 └── README.md
 ```
