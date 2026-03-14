@@ -7,16 +7,13 @@ model_name: yolov5n
 dataset:
   images: data/train/images   # path to image directory
   labels: data/train/labels   # path to label directory (YOLO format: one .txt per image, "class_id x_center y_center width height" normalized)
-  # YOLO: num_classes is optional (inferred from names or data). names = class_id -> label (for data.yaml / logging).
-  # Non-YOLO (faster_rcnn, ssd): num_classes = number of foreground classes (required); names is unused.
-  num_classes: 80
+  num_classes: 2
   names:
-    0: person
-    1: bicycle
-    # ...
+    0: rectangle
+    1: circle
 
 hyperparameters:
-  epochs: 1
+  epochs: 50
   batch_size: 16
   image_size: 640
   device: ""                  # "" or "cuda" or "0"

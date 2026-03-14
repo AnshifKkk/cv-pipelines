@@ -8,21 +8,20 @@ YOLO options: yolov3-tinyu, yolov4, yolov5n, yolov5s, yolov5m, yolov5l, yolov5x
 
 from object_detection import train, infer
 
-CONFIG = "configs/object_detection_example.yaml"
+CONFIG = "configs/patches_class_aware.yaml"
 MODEL_NAME = "yolov5n"  # change to any YOLO name above
 
-# Synthetic dataset (generated earlier)
-SYNTHETIC_IMAGES = "data/synthetic/train/images"
-SYNTHETIC_LABELS = "data/synthetic/train/labels"
-IMAGE_OR_DIR = SYNTHETIC_IMAGES  # infer on first image or whole dir
+# Dataset paths come from CONFIG (no override = use config's train images/labels)
+IMAGE_OR_DIR = "data/patches_class_aware/val/images"  # infer on val set after training
+
+EPOCHS = 50
 
 if __name__ == "__main__":
-    dataset_override = {
-        "images": SYNTHETIC_IMAGES,
-        "labels": SYNTHETIC_LABELS,
-        "names": {0: "rectangle", 1: "circle"},
-    }
-    weights_path = train(CONFIG, model_name=MODEL_NAME, dataset=dataset_override)
+    weights_path = train(
+        CONFIG,
+        model_name=MODEL_NAME,
+        hyperparameters={"epochs": EPOCHS},
+    )
     print("Weights:", weights_path)
 
     predictions = infer(CONFIG, IMAGE_OR_DIR, weights_path=weights_path, model_name=MODEL_NAME)

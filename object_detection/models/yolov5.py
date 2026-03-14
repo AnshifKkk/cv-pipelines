@@ -54,6 +54,15 @@ class YOLOv5Backend(DetectionBackend):
             device=device or None,
             **train_kw,
         )
+        # Print validation metrics (mAP) so callers can see accuracy
+        if hasattr(results, "box") and results.box is not None:
+            box = results.box
+            m50 = getattr(box, "map50", None)
+            m5095 = getattr(box, "map", None)
+            if m50 is not None:
+                print(f"Validation mAP50: {float(m50):.4f}")
+            if m5095 is not None:
+                print(f"Validation mAP50-95: {float(m5095):.4f}")
         best = Path(results.save_dir) / "weights" / "best.pt"
         if best.exists():
             return best
@@ -104,14 +113,19 @@ class YOLOv5Backend(DetectionBackend):
         resolved = images_dir.resolve()
         root = resolved.parent.parent if (resolved.parent / "labels").exists() else resolved.parent
         train_name = resolved.parent.name if (resolved.parent / "labels").exists() else resolved.name
+        val_name = train_name
+        if (root / "val" / "images").exists():
+            val_name = "val"
         data = {
             "path": str(root),
             "train": train_name,
-            "val": train_name,
+            "val": val_name,
             "names": config.get("dataset", {}).get("names", {i: f"class_{i}" for i in range(100)}),
         }
         if "nc" in config.get("dataset", {}):
             data["nc"] = config["dataset"]["nc"]
+        elif "num_classes" in config.get("dataset", {}):
+            data["nc"] = config["dataset"]["num_classes"]
         yaml_path = out_dir / "data.yaml"
         with open(yaml_path, "w") as f:
             yaml.dump(data, f, default_flow_style=False)
